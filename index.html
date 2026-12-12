@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Кирилл Колесников - портфолио</title>
-<meta name="description" content="Портфолио Кирилла Колесникова: Python-автоматизация, компьютерное зрение, игры на Godot и сетевые инструменты.">
+<meta name="description" content="Портфолио Кирилла Колесникова: автоматизация через компьютерное зрение. Боты, которые видят экран и работают вместо человека: YOLO, OCR, Win32, парсинг.">
 <meta name="author" content="Кирилл Колесников">
 <meta name="theme-color" content="#0d1117">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Кирилл Колесников - портфолио">
-<meta property="og:description" content="Python-разработчик: автоматизация, компьютерное зрение, сети и игры на Godot.">
+<meta property="og:description" content="Автоматизация через компьютерное зрение: боты, которые видят экран и работают вместо человека.">
 <meta property="og:url" content="https://realistiks.github.io/portfolio/">
 <meta property="og:image" content="https://realistiks.github.io/portfolio/img/zombie/desktop_showcase.png">
 <meta property="og:image:width" content="1600">
@@ -258,7 +258,7 @@
   [hidden] { display: none !important; }
   .filters {
     display: flex; flex-wrap: wrap; gap: 8px; max-width: 1080px; margin: 0 auto;
-    padding: 14px 24px; position: sticky; top: 54px; z-index: 9;
+    padding: 14px 24px;
     background: var(--bg); border-bottom: 1px solid var(--border);
   }
   .filter {
@@ -327,6 +327,91 @@
     a { color: inherit; text-decoration: none; }
     ::-webkit-scrollbar { display: none; }
   }
+  /* ===== Кнопки-действия ===== */
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer;
+    transition: transform .25s, background .25s, border-color .25s, color .25s;
+  }
+  .btn.primary { background: var(--accent); color: #0d1117; }
+  .btn.primary:hover { background: #4ac95c; transform: translateY(-2px); }
+  .btn.ghost { border-color: var(--border); color: var(--text); background: var(--card); }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ===== Услуги ===== */
+  .services {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px; margin-top: 26px; align-items: stretch;
+  }
+  .service {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px; display: flex; flex-direction: column;
+    transition: border-color .3s, transform .3s;
+  }
+  .service:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .service h3 { font-size: 17px; margin-bottom: 10px; }
+  .service .price { font-family: var(--font-head); font-size: 22px; font-weight: 600; color: var(--accent); }
+  .service .term { font-size: 13px; color: var(--muted); margin: 4px 0 12px; }
+  .service ul.feat li { font-size: 14px; }
+
+  /* ===== Этапы работы ===== */
+  .steps {
+    list-style: none; counter-reset: step; margin-top: 22px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  }
+  .steps li {
+    counter-increment: step; position: relative;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px; font-size: 14px; color: var(--muted);
+  }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    display: block; font-family: var(--font-head); font-size: 15px; font-weight: 600;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .steps li b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+
+  @media (max-width: 900px) {
+    .services { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ===== Условия и вопросы ===== */
+  .terms {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px; margin-top: 28px;
+  }
+  .terms div {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 10px; padding: 16px 18px;
+  }
+  .terms b { display: block; color: var(--accent); font-size: 14px; margin-bottom: 6px; }
+  .terms span { font-size: 14px; color: var(--muted); }
+  .faq { margin-top: 28px; display: grid; gap: 10px; }
+  .faq details {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .faq summary {
+    cursor: pointer; font-weight: 600; font-size: 15px; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
+  .faq details[open] summary::after { content: "-"; }
+  .faq p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 900px) { .terms { grid-template-columns: 1fr; } }
+
+  /* Мягкие края у горизонтального меню */
+  nav::before, nav::after {
+    content: ""; position: absolute; bottom: 18px; width: 26px;
+    pointer-events: none; z-index: 1;
+  }
+  nav::before { left: 0; top: 0; background: linear-gradient(90deg, rgba(13,17,23,.96), transparent); }
+  nav::after { right: 0; top: 0; background: linear-gradient(270deg, rgba(13,17,23,.96), transparent); }
 </style>
 </head>
 <body>
@@ -335,18 +420,17 @@
   <div class="wrap">
     <div class="intro">
       <h1 class="reveal"><span data-i18n="name">Кирилл Колесников</span><span class="dot">.</span></h1>
-      <div data-i18n="subtitle" class="subtitle reveal d1">Python-разработчик: автоматизация, компьютерное зрение, сети и игры на Godot</div>
+      <div data-i18n="subtitle" class="subtitle reveal d1">Автоматизация через компьютерное зрение: боты, которые видят экран и делают работу вместо человека</div>
       <div class="tags reveal d2">
         <span class="tag">Python</span>
         <span class="tag">Computer Vision</span>
-        <span class="tag">YOLOv8</span>
-        <span class="tag">OCR</span>
-        <span class="tag">Godot</span>
-        <span class="tag b">Автоматизация Windows</span>
-        <span class="tag b">Win32 API</span>
-        <span class="tag b">Парсинг</span>
-        <span class="tag b">Сети</span>
-        <span class="tag">Тесты</span>
+        <span class="tag">YOLO / OCR</span>
+        <span class="tag">Автоматизация Windows</span>
+      </div>
+      <div class="cta-row reveal d3">
+        <a class="btn primary" href="#services" data-i18n="cta_services">Услуги и цены</a>
+        <a class="btn ghost" href="#auction" data-i18n="cta_projects">Смотреть проекты</a>
+        <a class="btn ghost" href="https://t.me/KolesnikowK" target="_blank" rel="noopener" data-i18n="cta_tg">Написать в Telegram</a>
       </div>
     </div>
     <div class="lang-switch" aria-label="Language">
@@ -362,13 +446,14 @@
 <nav>
   <div class="wrap">
     <a href="#about" data-i18n="nav_about">Обо мне</a>
-    <a href="#auction" data-i18n="nav_auction">Автозакупка лотов</a>
-    <a href="#keyran" data-i18n="nav_keyran">Порт макроса</a>
-    <a href="#funpay" data-i18n="nav_funpay">Парсер FunPay</a>
+    <a href="#services" data-i18n="nav_services">Услуги</a>
+    <a href="#auction" data-i18n="nav_auction">Автозакупка</a>
+    <a href="#keyran" data-i18n="nav_keyran">Макрос</a>
+    <a href="#funpay" data-i18n="nav_funpay">FunPay</a>
     <a href="#zombie" data-i18n="nav_zombie">Zombie Waves</a>
-    <a href="#vpn" data-i18n="nav_vpn">Proxy-скринер</a>
-    <a href="#yolo" data-i18n="nav_yolo">YOLO-модель</a>
-    <a href="#tomato" data-i18n="nav_tomato">СТЗ для томатов</a>
+    <a href="#vpn" data-i18n="nav_vpn">VPN</a>
+    <a href="#yolo" data-i18n="nav_yolo">YOLO</a>
+    <a href="#tomato" data-i18n="nav_tomato">Томаты</a>
     <a href="#skills" data-i18n="nav_skills">Навыки</a>
     <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
   </div>
@@ -379,20 +464,98 @@
   <div class="wrap">
     <h2 data-i18n="about_title" class="reveal">Обо мне</h2>
     <p class="lead reveal d1" data-i18n="about_lead1">
-      Занимаюсь разработкой на Python около года в статусе самозанятого. Основное направление -
-      инструменты автоматизации на базе компьютерного зрения: боты, которые видят экран,
-      принимают решения и выполняют действия вместо человека. В работе - от разметки данных
-      и обучения моделей до интерфейса, тестов и документации. Отдельно развиваю game dev
-      на Godot и сетевые инструменты: от игрового цикла до проверки прокси и VPN-конфигов.
+      Собираю инструменты, которые заменяют ручную работу: боты на компьютерном зрении,
+      парсинг, интеграции и автовыдачу. Беру задачу целиком - разметка данных, обучение
+      модели, интерфейс, тесты и документация. Результат: инструмент, который работает
+      без присмотра, а не только на моём компьютере.
     </p>
     <p class="lead reveal d1" data-i18n="about_lead2">
-      Опыт: 1 год коммерческой разработки на себя (самозанятость).
+      Год коммерческой разработки на себя. Семь проектов в портфолио: от боевого бота
+      для аукциона до опубликованной игры на Godot.
     </p>
     <div class="metrics">
-      <div class="metric reveal d1"><div class="v">1 год</div><div class="l" data-i18n="m1">самозанятость, коммерческие проекты</div></div>
-      <div class="metric reveal d2"><div class="v">7</div><div class="l" data-i18n="m2">проектов в портфолио</div></div>
-      <div class="metric reveal d3"><div class="v">8 600+</div><div class="l" data-i18n="m3">строк кода в основном проекте</div></div>
-      <div class="metric reveal d4"><div class="v">19</div><div class="l" data-i18n="m4">автотестов, все зелёные</div></div>
+      <div class="metric reveal d1"><div class="v">7</div><div class="l" data-i18n="m1">инструментов доведено до рабочего состояния</div></div>
+      <div class="metric reveal d2"><div class="v">0</div><div class="l" data-i18n="m2">ложных срабатываний в боевом боте</div></div>
+      <div class="metric reveal d3"><div class="v">19/19</div><div class="l" data-i18n="m3">автотестов проходят</div></div>
+      <div class="metric reveal d4"><div class="v">20 000 ₽</div><div class="l" data-i18n="m4">месячный доход от порта макроса</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 data-i18n="services_title" class="reveal">Услуги</h2>
+    <p class="lead reveal d1" data-i18n="services_lead">
+      Беру задачи, где ручную работу можно заменить программой. Цены стартовые,
+      финальная зависит от объёма. Разбор задачи и оценка - бесплатно.
+    </p>
+    <div class="services">
+      <article class="service reveal d1">
+        <h3 data-i18n="s1_t">Бот-автоматизация</h3>
+        <div class="price" data-i18n="s1_p">от 30 000 ₽</div>
+        <div class="term" data-i18n="s1_tm">1-2 недели</div>
+        <ul class="feat">
+          <li data-i18n="s1_l1">Экранный бот: видит интерфейс, кликает и вводит вместо человека</li>
+          <li data-i18n="s1_l2">Парсинг, сбор данных и регулярные отчёты</li>
+          <li data-i18n="s1_l3">Интеграции по API и автовыдача</li>
+        </ul>
+      </article>
+      <article class="service reveal d2">
+        <h3 data-i18n="s2_t">Компьютерное зрение</h3>
+        <div class="price" data-i18n="s2_p">от 40 000 ₽</div>
+        <div class="term" data-i18n="s2_tm">2-3 недели</div>
+        <ul class="feat">
+          <li data-i18n="s2_l1">Разметка датасета и обучение YOLO под вашу задачу</li>
+          <li data-i18n="s2_l2">Распознавание текста и цифр на скриншотах</li>
+          <li data-i18n="s2_l3">Инференс на CPU, GPU или одноплатнике</li>
+        </ul>
+      </article>
+      <article class="service reveal d3">
+        <h3 data-i18n="s3_t">Поддержка проекта</h3>
+        <div class="price" data-i18n="s3_p">10 000 ₽/мес</div>
+        <div class="term" data-i18n="s3_tm">бессрочно</div>
+        <ul class="feat">
+          <li data-i18n="s3_l1">Исправления при изменениях интерфейса и API</li>
+          <li data-i18n="s3_l2">Мониторинг, обновления, резервные копии</li>
+          <li data-i18n="s3_l3">Небольшие доработки без отдельной сметы</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="reveal" style="font-size:17px; margin:34px 0 0;" data-i18n="steps_title">Как я работаю</h3>
+    <ol class="steps">
+      <li class="reveal d1"><b data-i18n="st1_t">Разбор задачи</b><span data-i18n="st1_d">Созвон 20-30 минут. Смотрю, что делает человек и что из этого автоматизируется.</span></li>
+      <li class="reveal d2"><b data-i18n="st2_t">Оценка и сроки</b><span data-i18n="st2_d">Фиксируем объём, цену и дату до начала работы.</span></li>
+      <li class="reveal d3"><b data-i18n="st3_t">Прототип и демо</b><span data-i18n="st3_d">Показываю работающий прототип и правлю по ходу, а не в конце.</span></li>
+      <li class="reveal d4"><b data-i18n="st4_t">Передача</b><span data-i18n="st4_d">Код, тесты, документация и инструкция по запуску.</span></li>
+    </ol>
+    <div class="terms reveal d1">
+      <div><b data-i18n="terms_pay_t">Оплата</b><span data-i18n="terms_pay_d">50% предоплата, 50% после демо. Работаю как самозанятый, чек и договор - по запросу.</span></div>
+      <div><b data-i18n="terms_fix_t">Правки</b><span data-i18n="terms_fix_d">Доработки в рамках согласованного объёма входят в стоимость.</span></div>
+      <div><b data-i18n="terms_out_t">Передача</b><span data-i18n="terms_out_d">Исходники, тесты и инструкция по запуску остаются у вас.</span></div>
+    </div>
+
+    <div class="faq reveal d2">
+      <details>
+        <summary data-i18n="faq_q1">Сколько стоит и от чего зависит цена?</summary>
+        <p data-i18n="faq_a1">Цена зависит от объёма: сколько сценариев, нужна ли своя модель, сколько интеграций. В блоках выше стартовые цены, точная - после разбора задачи. Разбор бесплатный.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q2">А если задача окажется нерешаемой?</summary>
+        <p data-i18n="faq_a2">Скажу об этом до оплаты. За то, что не смогу сделать, предоплату не беру.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q3">Что с доступом к моим аккаунтам и данным?</summary>
+        <p data-i18n="faq_a3">Работаю по договорённости: доступы не публикую, скриншоты обезличиваю, рабочие данные не попадают в портфолио и репозитории.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_q4">Как быстро?</summary>
+        <p data-i18n="faq_a4">Простой бот - 1-2 недели, задача с обучением модели - 2-3 недели. Если нужно срочно, скажите сразу, обсудим.</p>
+      </details>
+    </div>
+
+    <div class="cta-row reveal d2">
+      <a class="btn primary" href="https://t.me/KolesnikowK" target="_blank" rel="noopener" data-i18n="services_cta">Обсудить задачу</a>
     </div>
   </div>
 </section>
@@ -415,7 +578,7 @@
       Настольный бот, который сам находит выгодные лоты на внутриигровом аукционе и выкупает их.
       Смотрит на экран через компьютерное зрение: модель YOLO находит бейджи количества и цены,
       собственный OCR читает числа, после чего бот принимает решение о покупке и кликает сам.
-      Написан как курсовая работа и доведён до рабочего инструмента.
+      Доведён до рабочего инструмента: интерфейс, тесты и документация.
     </p>
 
     <div class="metrics">
@@ -487,9 +650,8 @@
     </div>
 
     <div class="result reveal">
-      <b>Результат:</b> законченный продукт с интерфейсом, тестами и документацией.
-      Курсовая работа защищена, бот используется как рабочий инструмент.
-      Каждая строка кода покрыта автотестами или проверками на реальных кадрах.
+      <b>Что это даёт:</b> бот работает без присмотра и не покупает чужой лот - ноль ложных
+      покупок на 720 проверках. Готовый продукт: интерфейс, тесты, документация, журнал покупок.
     </div>
 
     
@@ -553,9 +715,8 @@
     </div>
 
     <div class="result reveal">
-      <b>Результат:</b> проект работает стабильно и приносит доход около 20 000 рублей в месяц.
-      Замена коммерческого Keyran открытым решением на Python с сохранением всей логики,
-      масштабируется на несколько параллельных сессий.
+      <b>Что это даёт:</b> около 20 000 ₽ в месяц и три параллельные сессии на кластере.
+      Платный Keyran заменён своим кодом на Python без потери логики.
     </div>
 
     
@@ -614,8 +775,8 @@
     </div>
 
     <div class="result reveal">
-      <b>Результат:</b> быстрый способ получить объективную рыночную цену вместо ручного
-      просмотра десятков предложений. Решения о ценах принимаются на основе данных.
+      <b>Что это даёт:</b> объективная рыночная цена за секунды вместо ручного обхода
+      десятков предложений. Решения о ценах принимаются на основе данных, а не на глаз.
     </div>
 
     
@@ -772,9 +933,9 @@
     </div>
 
     <div class="result reveal">
-      <b>Результат:</b> один запуск собирает 1605 конфигов, проверяет их по четырём
-      сценариям и формирует готовые списки, HTML-отчёт и QR для телефона. В последнем
-      прогоне 44 конфига прошли проверки.
+      <b>Что это даёт:</b> 1605 конфигов проверяются по четырём сценариям за 7 минут
+      вместо ручного перебора. На выходе готовые списки, HTML-отчёт и QR для телефона.
+      В последнем прогоне 44 конфига прошли проверки.
     </div>
 
     
@@ -999,15 +1160,16 @@
   <div class="wrap">
     <h2 data-i18n="contacts_title" class="reveal">Контакты</h2>
     <p class="lead reveal d1" data-i18n="contacts_lead">
-      Открыт к проектам по автоматизации, компьютерному зрению, game dev и сетевым инструментам.
+      Открыт к проектам по автоматизации, компьютерному зрению и парсингу.
+      Напишите в Telegram - отвечу в тот же день и скажу, решаема ли задача и сколько это стоит.
     </p>
     <div class="stack reveal d2" style="gap:12px;">
       <span class="chip">Казань / remote</span>
-      <span class="chip">part-time / remote / стажировка</span>
-      <a class="chip" href="https://hh.ru" target="_blank" rel="noopener">hh.ru</a>
+      <span class="chip">проекты / part-time / remote</span>
       <a class="chip" style="font-size:14px; padding:9px 18px;" href="https://t.me/KolesnikowK" target="_blank" rel="noopener">Telegram: @KolesnikowK</a>
       <a class="chip" style="font-size:14px; padding:9px 18px;" href="mailto:kirillkolesnikow2106@gmail.com">Email: kirillkolesnikow2106@gmail.com</a>
       <a class="chip" style="font-size:14px; padding:9px 18px;" href="https://github.com/Realistiks" target="_blank" rel="noopener">GitHub: Realistiks</a>
+      <a class="chip" style="font-size:14px; padding:9px 18px;" href="Портфолио.pdf" target="_blank" rel="noopener">PDF-версия портфолио</a>
     </div>
   </div>
 </section>
@@ -1039,6 +1201,71 @@
   // Переключатель RU/EN
   (function () {
     var DICT = {"name": {"ru": "Кирилл Колесников", "en": "Kirill Kolesnikov"}, "subtitle": {"ru": "Python-разработчик: автоматизация, компьютерное зрение, сети и игры на Godot", "en": "Python developer: automation, computer vision, networks and Godot games"}, "nav_about": {"ru": "Обо мне", "en": "About"}, "nav_auction": {"ru": "Автозакупка лотов", "en": "Auction bot"}, "nav_keyran": {"ru": "Порт макроса", "en": "Macro port"}, "nav_funpay": {"ru": "Парсер FunPay", "en": "FunPay parser"}, "nav_zombie": {"ru": "Zombie Waves", "en": "Zombie Waves"}, "nav_vpn": {"ru": "Proxy-скринер", "en": "Proxy screener"}, "nav_yolo": {"ru": "YOLO-модель", "en": "YOLO model"}, "nav_tomato": {"ru": "СТЗ для томатов", "en": "Tomato CV"}, "nav_skills": {"ru": "Навыки", "en": "Skills"}, "nav_contacts": {"ru": "Контакты", "en": "Contacts"}, "about_title": {"ru": "Обо мне", "en": "About me"}, "about_lead1": {"ru": "Занимаюсь разработкой на Python около года в статусе самозанятого. Основное направление - инструменты автоматизации на базе компьютерного зрения: боты, которые видят экран, принимают решения и выполняют действия вместо человека. В работе - от разметки данных и обучения моделей до интерфейса, тестов и документации. Отдельно развиваю game dev на Godot и сетевые инструменты: от игрового цикла до проверки прокси и VPN-конфигов.", "en": "I have been developing in Python for about a year as a self-employed developer. My main focus is automation tools powered by computer vision: bots that see the screen, make decisions and act instead of a human. My workflow covers data annotation and model training through to interfaces, tests and documentation. I also develop games in Godot and network tools, from game loops to proxy and VPN screening."}, "about_lead2": {"ru": "Опыт: 1 год коммерческой разработки на себя (самозанятость).", "en": "Experience: 1 year of commercial self-employed development."}, "m1": {"ru": "самозанятость, коммерческие проекты", "en": "self-employment, commercial projects"}, "m2": {"ru": "проектов в портфолио", "en": "projects in portfolio"}, "m3": {"ru": "строк кода в основном проекте", "en": "lines of code in the main project"}, "m4": {"ru": "автотестов, все зелёные", "en": "unit tests, all passing"}, "p1": {"ru": "Автозакупка лотов на аукционе", "en": "Auction lot auto-buyer"}, "p2": {"ru": "Порт игрового макроса на Python", "en": "Game macro port in Python"}, "p3": {"ru": "Парсер цен FunPay", "en": "FunPay price parser"}, "p4": {"ru": "Zombie Waves - игра на Godot", "en": "Zombie Waves - Godot game"}, "p5": {"ru": "Скринер прокси и VPN-конфигов", "en": "Proxy and VPN config screener"}, "p6": {"ru": "Обучение YOLO-модели для аукциона", "en": "YOLO model training for the auction"}, "p7": {"ru": "Система технического зрения для распознавания томатов", "en": "Computer vision system for tomato recognition"}, "filter_all": {"ru": "Все", "en": "All"}, "filter_cv": {"ru": "Computer Vision", "en": "Computer Vision"}, "filter_auto": {"ru": "Автоматизация", "en": "Automation"}, "filter_game": {"ru": "Game Dev", "en": "Game Dev"}, "filter_net": {"ru": "Сети", "en": "Networks"}, "cv_subtitle": {"ru": "Computer Vision / ML engineer: YOLO, OCR, edge-деплой", "en": "Computer Vision / ML engineer: YOLO, OCR, edge deployment"}, "skills_title": {"ru": "Навыки", "en": "Skills"}, "skills_dev": {"ru": "Разработка", "en": "Development"}, "skills_cv": {"ru": "Компьютерное зрение", "en": "Computer Vision"}, "skills_game": {"ru": "Game Dev", "en": "Game Dev"}, "skills_auto": {"ru": "Автоматизация", "en": "Automation"}, "skills_data": {"ru": "Данные", "en": "Data"}, "skills_ui": {"ru": "Интерфейсы", "en": "Interfaces"}, "skills_net": {"ru": "Сети и инфраструктура", "en": "Networks and infrastructure"}, "contacts_title": {"ru": "Контакты", "en": "Contacts"}, "contacts_lead": {"ru": "Открыт к проектам по автоматизации, компьютерному зрению, game dev и сетевым инструментам.", "en": "Open to projects in automation, computer vision, game dev and network tools."}, "footer": {"ru": "Кирилл Колесников · портфолио · 2026 · страница не содержит исходного кода проектов", "en": "Kirill Kolesnikov · portfolio · 2026 · this page contains no project source code"}, "links": {"ru": "Ссылки:", "en": "Links:"}};
+    // Правки и дополнения словаря: перекрывают базовые ключи выше
+    Object.assign(DICT, {
+      "subtitle": {"ru": "Автоматизация через компьютерное зрение: боты, которые видят экран и делают работу вместо человека", "en": "Automation with computer vision: bots that see the screen and do the work instead of a human"},
+      "cta_services": {"ru": "Услуги и цены", "en": "Services and pricing"},
+      "cta_projects": {"ru": "Смотреть проекты", "en": "View projects"},
+      "cta_tg": {"ru": "Написать в Telegram", "en": "Message on Telegram"},
+      "nav_services": {"ru": "Услуги", "en": "Services"},
+      "nav_auction": {"ru": "Автозакупка", "en": "Auto-buyer"},
+      "nav_keyran": {"ru": "Макрос", "en": "Macro"},
+      "nav_funpay": {"ru": "FunPay", "en": "FunPay"},
+      "nav_vpn": {"ru": "VPN", "en": "VPN"},
+      "nav_yolo": {"ru": "YOLO", "en": "YOLO"},
+      "nav_tomato": {"ru": "Томаты", "en": "Tomato CV"},
+      "about_lead1": {"ru": "Собираю инструменты, которые заменяют ручную работу: боты на компьютерном зрении, парсинг, интеграции и автовыдачу. Беру задачу целиком - разметка данных, обучение модели, интерфейс, тесты и документация. Результат: инструмент, который работает без присмотра, а не только на моём компьютере.", "en": "I build tools that replace manual work: computer-vision bots, parsers, integrations and automated delivery. I take the task end to end: data annotation, model training, interface, tests and documentation. The result is a tool that runs unattended, not just on my own machine."},
+      "about_lead2": {"ru": "Год коммерческой разработки на себя. Семь проектов в портфолио: от боевого бота для аукциона до опубликованной игры на Godot.", "en": "One year of commercial self-employed development. Seven projects in the portfolio, from a production auction bot to a published Godot game."},
+      "m1": {"ru": "инструментов доведено до рабочего состояния", "en": "tools taken to a working state"},
+      "m2": {"ru": "ложных срабатываний в боевом боте", "en": "false actions in a production bot"},
+      "m3": {"ru": "автотестов проходят", "en": "unit tests passing"},
+      "m4": {"ru": "месячный доход от порта макроса", "en": "monthly income from the macro port"},
+      "services_title": {"ru": "Услуги", "en": "Services"},
+      "services_lead": {"ru": "Беру задачи, где ручную работу можно заменить программой. Цены стартовые, финальная зависит от объёма. Разбор задачи и оценка - бесплатно.", "en": "I take on tasks where manual work can be replaced by software. Prices are starting points; the final one depends on scope. Task review and estimate are free."},
+      "s1_t": {"ru": "Бот-автоматизация", "en": "Bot automation"},
+      "s1_p": {"ru": "от 30 000 ₽", "en": "from 30,000 ₽"},
+      "s1_tm": {"ru": "1-2 недели", "en": "1-2 weeks"},
+      "s1_l1": {"ru": "Экранный бот: видит интерфейс, кликает и вводит вместо человека", "en": "Screen bot: reads the interface, clicks and types instead of a human"},
+      "s1_l2": {"ru": "Парсинг, сбор данных и регулярные отчёты", "en": "Parsing, data collection and scheduled reports"},
+      "s1_l3": {"ru": "Интеграции по API и автовыдача", "en": "API integrations and automated delivery"},
+      "s2_t": {"ru": "Компьютерное зрение", "en": "Computer vision"},
+      "s2_p": {"ru": "от 40 000 ₽", "en": "from 40,000 ₽"},
+      "s2_tm": {"ru": "2-3 недели", "en": "2-3 weeks"},
+      "s2_l1": {"ru": "Разметка датасета и обучение YOLO под вашу задачу", "en": "Dataset annotation and YOLO training for your task"},
+      "s2_l2": {"ru": "Распознавание текста и цифр на скриншотах", "en": "Text and number recognition on screenshots"},
+      "s2_l3": {"ru": "Инференс на CPU, GPU или одноплатнике", "en": "Inference on CPU, GPU or a single-board computer"},
+      "s3_t": {"ru": "Поддержка проекта", "en": "Project support"},
+      "s3_p": {"ru": "10 000 ₽/мес", "en": "10,000 ₽/month"},
+      "s3_tm": {"ru": "бессрочно", "en": "ongoing"},
+      "s3_l1": {"ru": "Исправления при изменениях интерфейса и API", "en": "Fixes when interfaces and APIs change"},
+      "s3_l2": {"ru": "Мониторинг, обновления, резервные копии", "en": "Monitoring, updates and backups"},
+      "s3_l3": {"ru": "Небольшие доработки без отдельной сметы", "en": "Small improvements without a separate quote"},
+      "steps_title": {"ru": "Как я работаю", "en": "How I work"},
+      "st1_t": {"ru": "Разбор задачи", "en": "Task review"},
+      "st1_d": {"ru": "Созвон 20-30 минут. Смотрю, что делает человек и что из этого автоматизируется.", "en": "A 20-30 minute call. We look at what the person does and what of it can be automated."},
+      "st2_t": {"ru": "Оценка и сроки", "en": "Estimate and timeline"},
+      "st2_d": {"ru": "Фиксируем объём, цену и дату до начала работы.", "en": "We fix scope, price and deadline before work starts."},
+      "st3_t": {"ru": "Прототип и демо", "en": "Prototype and demo"},
+      "st3_d": {"ru": "Показываю работающий прототип и правлю по ходу, а не в конце.", "en": "I show a working prototype and adjust as we go, not at the end."},
+      "st4_t": {"ru": "Передача", "en": "Handover"},
+      "st4_d": {"ru": "Код, тесты, документация и инструкция по запуску.", "en": "Code, tests, documentation and run instructions."},
+      "services_cta": {"ru": "Обсудить задачу", "en": "Discuss a task"},
+      "contacts_lead": {"ru": "Открыт к проектам по автоматизации, компьютерному зрению и парсингу. Напишите в Telegram - отвечу в тот же день и скажу, решаема ли задача и сколько это стоит.", "en": "Open to projects in automation, computer vision and parsing. Message me on Telegram: I reply the same day and tell you whether the task is feasible and what it costs."},
+      "terms_pay_t": {"ru": "Оплата", "en": "Payment"},
+      "terms_pay_d": {"ru": "50% предоплата, 50% после демо. Работаю как самозанятый, чек и договор - по запросу.", "en": "50% upfront, 50% after the demo. I work as a self-employed developer; receipt and contract on request."},
+      "terms_fix_t": {"ru": "Правки", "en": "Revisions"},
+      "terms_fix_d": {"ru": "Доработки в рамках согласованного объёма входят в стоимость.", "en": "Revisions within the agreed scope are included in the price."},
+      "terms_out_t": {"ru": "Передача", "en": "Handover"},
+      "terms_out_d": {"ru": "Исходники, тесты и инструкция по запуску остаются у вас.", "en": "Source code, tests and run instructions stay with you."},
+      "faq_q1": {"ru": "Сколько стоит и от чего зависит цена?", "en": "How much does it cost and what drives the price?"},
+      "faq_a1": {"ru": "Цена зависит от объёма: сколько сценариев, нужна ли своя модель, сколько интеграций. В блоках выше стартовые цены, точная - после разбора задачи. Разбор бесплатный.", "en": "The price depends on scope: how many scenarios, whether a custom model is needed, how many integrations. The blocks above show starting prices; the exact one comes after a task review. The review is free."},
+      "faq_q2": {"ru": "А если задача окажется нерешаемой?", "en": "What if the task turns out to be infeasible?"},
+      "faq_a2": {"ru": "Скажу об этом до оплаты. За то, что не смогу сделать, предоплату не беру.", "en": "I will tell you before any payment. I do not take an advance for work I cannot do."},
+      "faq_q3": {"ru": "Что с доступом к моим аккаунтам и данным?", "en": "What about access to my accounts and data?"},
+      "faq_a3": {"ru": "Работаю по договорённости: доступы не публикую, скриншоты обезличиваю, рабочие данные не попадают в портфолио и репозитории.", "en": "By agreement: I never publish credentials, I anonymize screenshots, and working data never ends up in the portfolio or repositories."},
+      "faq_q4": {"ru": "Как быстро?", "en": "How fast?"},
+      "faq_a4": {"ru": "Простой бот - 1-2 недели, задача с обучением модели - 2-3 недели. Если нужно срочно, скажите сразу, обсудим.", "en": "A simple bot takes 1-2 weeks, a model-training task 2-3 weeks. If it is urgent, tell me upfront and we will discuss."}
+    });
     function setLang(lang) {
       Object.keys(DICT).forEach(function (key) {
         document.querySelectorAll('[data-i18n="' + key + '"]').forEach(function (el) {
@@ -1088,16 +1315,21 @@
   })();
 
   // Анимации при скролле
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    // Страховка: без IntersectionObserver показываем всё сразу
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
 
   // Стилизованный ползунок горизонтальной прокрутки меню проектов
   (function () {
@@ -1163,7 +1395,7 @@
     var byId = {};
     links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
     var sections = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    var observer = new IntersectionObserver(function (entries) {
+    var observer = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var link = byId[entry.target.id];
@@ -1172,8 +1404,8 @@
         var target = link.offsetLeft - (wrap.clientWidth - link.offsetWidth) / 2;
         wrap.scrollTo({ left: target, behavior: 'smooth' });
       });
-    }, { rootMargin: '-70px 0px -65% 0px', threshold: 0 });
-    sections.forEach(function (s) { observer.observe(s); });
+    }, { rootMargin: '-70px 0px -65% 0px', threshold: 0 }) : null;
+    if (observer) sections.forEach(function (s) { observer.observe(s); });
 
     update();
   })();
